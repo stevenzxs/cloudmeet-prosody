@@ -1,5 +1,10 @@
 # CloudMeet host-control plugins
 
+`mod_muc_jwt_owner.lua` (migrated 2026-11-29 from deploy/patches): assigns the
+MUC owner role from the JWT identity. Enabled unconditionally in the MUC
+component via `docker/prosody/rootfs/defaults/conf.d/jitsi-meet.cfg.lua`.
+Formerly deployed as a file overlay; now built into the image.
+
 `mod_muc_host_transfer.lua` was recovered read-only on 2026-11-10 from the
 historical 202 instance's persistent custom plugin directory. Original SHA256:
 `91779945f43d4f7d7ad2cabe32f04503fb62d29ddaf410e74cfc87209b1b201c`.
