@@ -143,9 +143,9 @@ modules_enabled = {
 		"s2sout_override";
 		"s2s_whitelist";
 		{{ end -}}
-        {{- if or .Env.TURN_HOST .Env.TURNS_HOST }}
+        -- Always loaded so extdisco queries get an (empty) success response
+        -- instead of service-unavailable noise when no TURN is configured.
         "external_services";
-        {{- end }}
 
 		{{ if $PROSODY_ENABLE_METRICS }}
 		-- metrics collection functionality
