@@ -312,6 +312,22 @@ Component "{{ $XMPP_INTERNAL_MUC_DOMAIN }}" "muc"
 Component "{{ $XMPP_MUC_DOMAIN }}" "muc"
     restrict_room_creation = true
     storage = "memory"
+    host_transfer_enabled = {{ .Env.HOST_TRANSFER_ENABLED | default "false" | toBool }}
+    host_reclaim_enabled = {{ .Env.HOST_RECLAIM_ENABLED | default "false" | toBool }}
+    host_transfer_admin_recovery_enabled = {{ .Env.HOST_TRANSFER_ADMIN_RECOVERY_ENABLED | default "false" | toBool }}
+    {{ if .Env.HOST_TRANSFER_ENABLED | default "false" | toBool }}
+    host_role_check_secret = "{{ .Env.HOST_ROLE_CHECK_SECRET }}"
+    host_role_check_url = "{{ .Env.HOST_ROLE_CHECK_URL }}"
+    host_transfer_url = "{{ .Env.HOST_TRANSFER_URL }}"
+    host_transfer_complete_url = "{{ .Env.HOST_TRANSFER_COMPLETE_URL }}"
+    host_transfer_status_url = "{{ .Env.HOST_TRANSFER_STATUS_URL }}"
+    host_transfer_rebind_url = "{{ .Env.HOST_TRANSFER_REBIND_URL }}"
+    host_transfer_claim_url = "{{ .Env.HOST_TRANSFER_CLAIM_URL }}"
+    host_transfer_participant_domain = "{{ $XMPP_DOMAIN }}"
+    {{ end }}
+    {{ if .Env.HOST_RECLAIM_ENABLED | default "false" | toBool }}
+    host_reclaim_url = "{{ .Env.HOST_RECLAIM_URL }}"
+    {{ end }}
     modules_enabled = {
         "muc_hide_all";
         "muc_meeting_id";

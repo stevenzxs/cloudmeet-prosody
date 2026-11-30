@@ -1,6 +1,6 @@
--- Opt-in production transport. Do not enable until API write fencing and client
--- receipt acknowledgement/reconnect recovery have been deployed together.
-if not module:get_option_boolean("host_transfer_enabled", false) then return; end
+-- CloudMeet product default: configuration must supply the complete private
+-- API/TLS/auth contract below or module loading fails closed.
+if not module:get_option_boolean("host_transfer_enabled", true) then return; end
 local url = assert(module:get_option_string("host_transfer_url"));
 local complete_url = assert(module:get_option_string("host_transfer_complete_url"));
 local status_url = assert(module:get_option_string("host_transfer_status_url"));
@@ -454,7 +454,7 @@ module:hook("iq-set/bare/" .. namespace .. ":rebind", rebind, 100);
 
 -- Creator capability is independent of host identity. No target supplied by the
 -- client is used: only the authenticated origin may receive reclaimed authority.
-if module:get_option_boolean("host_reclaim_enabled", false) then
+if module:get_option_boolean("host_reclaim_enabled", true) then
     local reclaim_url = assert(module:get_option_string("host_reclaim_url"));
     assert(reclaim_url:match("^https://"), "HTTPS creator reclaim endpoint required");
     local limits=setmetatable({}, {__mode="k"});

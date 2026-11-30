@@ -21,13 +21,17 @@ package.preload['util.uuid'] = function() return {generate=function() return 'un
 package.preload['net.http'] = function() return {request=function(url, request, callback)
     requests[#requests+1]={url=url,request=request,callback=callback}
 end} end
-local function setup(enabled)
+local function setup(enabled, complete)
     hooks,requests,sent,replies,gate,rooms={},{},{},{},{},{}
-    options={host_transfer_enabled=enabled,host_role_check_secret=string.rep('x',32),
-        host_role_check_url='https://control/check',host_transfer_participant_domain='meet.jitsi'}
+    options={host_transfer_enabled=enabled,host_transfer_participant_domain='meet.jitsi'}
+    if complete~=false then
+        options.host_role_check_secret=string.rep('x',32)
+        options.host_role_check_url='https://control/check'
+    end
     for _,n in ipairs({'url','complete_url','status_url','rebind_url','claim_url'}) do
         options['host_transfer_'..n]='https://control/'..n
     end
+    options.host_reclaim_url='https://control/reclaim'
     local api={could=function(_,_,jid) return jid:match('^focus@') ~= nil end}
     _G.module={host='muc.meet.jitsi',get_option_boolean=function(_,k,d) if options[k]==nil then return d end return options[k] end,
         get_option_string=function(_,k) return options[k] end,shared=function() return gate end,
@@ -67,6 +71,15 @@ end
 local total=0
 local function test(name,f) f(); total=total+1; print('PASS '..name) end
 test('disabled feature installs no protocol handlers',function() setup(false);assert(next(hooks)==nil) end)
+test('default feature loads with complete private dependencies',function()
+    setup(nil); assert(hooks['iq-set/bare/'..NS..':transfer'])
+    assert(hooks['iq-set/bare/'..NS..':reclaim'])
+    assert(not hooks['iq-set/bare/'..NS..':admin-recovery'])
+end)
+test('default feature fails closed when required private dependencies are missing',function()
+    local ok=pcall(function() setup(nil,false) end);assert(not ok)
+    assert(next(hooks)==nil)
+end)
 test('participant cannot initiate rotation',function()
     local r,o,c=setup(true); c('other','transfer',{operationId='op1',target=r.jid..'/target'})
     assert(#requests==0 and replies[1].condition=='not-allowed')
