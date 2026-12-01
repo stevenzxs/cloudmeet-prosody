@@ -16,13 +16,15 @@
 
 通过 GHCR 只读检查官方 stable-11248 镜像索引及 amd64 镜像层中的 dpkg/status，确认其中 Prosody 软件包版本为 `13.0.6-1~trixie1`，因此导入本体源码13.0.6。没有连接任何部署服务器。
 
-Jitsi插件选用同名11248发行标签，但尚未与镜像内插件逐文件比对，不能声称已完全复现官方镜像。Prosody目录是原始上游源码，不包含Debian软件包补丁；Dockerfile还会对安装的jid.lua执行调整。
+Jitsi插件选用同名11248发行标签，但尚未与镜像内插件逐文件比对，不能声称已完全复现官方镜像。`prosody/` 保留原始上游源码；`prosody/debian/` 现包含 Debian trixie-backports 的 `13.0.6-1~bpo13+1` 完整打包元数据及三个补丁。该 Debian revision 与官方 Jitsi 镜像中的 `13.0.6-1~trixie1` 不同，不能据此声称打包结果等同官方镜像。Debian `.dsc` 签名及其列出的归档摘要已验证；上游 tarball 签名可由随包公钥验证，但签名者密钥已过期，需在任何生产信任决策中单独评估。
 
 ## 当前构建边界（重要）
 
 本次完成的是三处源码归档与版本记录，**没有构建或发布镜像**，也没有修改CloudMeet服务器。
 
 `docker/prosody/Dockerfile` 保留官方原样：仍通过APT安装Prosody与Jitsi插件，不会使用旁边的 `prosody/` 和 `jitsi-plugins/`。其中还存在13.*、未固定的Jitsi软件包和动态contrib插件版本。当前目录不是全依赖离线包，也不是已完成的可复现源码构建链。
+
+Debian packaging 已归档用于后续研究和构建适配；本次没有执行 Debian package build，也没有验证其在现有 Docker runtime 中可直接替换官方包。
 
 如仅测试官方Docker封装（会联网下载依赖，在仓库根执行）：
 

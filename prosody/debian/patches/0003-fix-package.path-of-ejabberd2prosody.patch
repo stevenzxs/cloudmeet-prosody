@@ -1,0 +1,22 @@
+From: Enrico Tassi <gareuselesinge@debian.org>
+Date: Fri, 14 Mar 2014 16:28:57 +0100
+Subject: fix package.path of ejabberd2prosody
+
+---
+ tools/ejabberd2prosody.lua | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tools/ejabberd2prosody.lua b/tools/ejabberd2prosody.lua
+index 57bdc95..4fe6bb4 100755
+--- a/tools/ejabberd2prosody.lua
++++ b/tools/ejabberd2prosody.lua
+@@ -9,7 +9,8 @@
+ 
+ 
+ 
+-package.path = package.path ..";../?.lua";
++package.path = package.path ..
++	";/usr/lib/prosody/util/?.lua;/usr/lib/prosody/?.lua;";
+ 
+ local my_name = arg[0];
+ if my_name:match("[/\\]") then

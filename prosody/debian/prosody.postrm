@@ -1,0 +1,34 @@
+#!/bin/sh
+
+set -e
+
+#DEBHELPER#
+
+if [ "$1" = "purge" ] ; then
+	# Delete stale symlink which was created in postinst script
+	if [ -h "/etc/prosody/conf.d/localhost.cfg.lua" ] && \
+	   ! readlink -e "/etc/prosody/conf.d/localhost.cfg.lua" ; then
+		rm "/etc/prosody/conf.d/localhost.cfg.lua"
+	fi
+
+	# Delete configs directory
+	if [ -d "/etc/prosody/conf.d" ]; then
+		rmdir --ignore-fail-on-non-empty "/etc/prosody/conf.d";
+	fi
+
+	# Delete directory for .pid
+	if [ -d "/run/prosody" ]; then
+		rm -rf "/run/prosody";
+	fi
+
+	# Delete directory for users data
+	if [ -d "/var/lib/prosody" ]; then
+		rm -rf "/var/lib/prosody";
+	fi
+
+	# Delete directory for log files
+	if [ -d "/var/log/prosody" ]; then
+		rm -rf "/var/log/prosody";
+	fi
+
+fi

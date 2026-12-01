@@ -1,0 +1,18 @@
+NAME
+	prosody - Prosody XMPP Server
+
+SYNOPSIS
+	prosody
+
+DESCRIPTION
+	Prosody is an XMPP server.
+	It should be started using the startup script in /etc/init.d/prosody.
+
+SEE ALSO
+	prosodyctl(8)
+
+FILES
+	/etc/prosody/prosody.cfg.lua	
+
+AUTHOR
+	Matthew Wild <mwild1@gmail.com>

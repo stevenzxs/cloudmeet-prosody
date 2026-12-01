@@ -1,0 +1,6 @@
+d /var/log/prosody 0750 prosody adm
+d /var/lib/prosody 0750 prosody prosody
+d /etc/prosody/conf.d 0754 root prosody
+d /etc/prosody/conf.avail 0754 root prosody
+d /etc/prosody/certs 0750 root prosody
+z /etc/prosody/prosody.cfg.lua 0640 root prosody

@@ -1,0 +1,57 @@
+From: Matthew James Wild <mwild1@gmail.com>
+Date: Fri, 10 Jan 2014 18:07:20 +0100
+Subject: conf
+
+---
+ example.com.cfg.lua | 29 +++++++++++++++++++++++++++++
+ localhost.cfg.lua   |  5 +++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 example.com.cfg.lua
+ create mode 100644 localhost.cfg.lua
+
+diff --git a/example.com.cfg.lua b/example.com.cfg.lua
+new file mode 100644
+index 0000000..9db4b4f
+--- /dev/null
++++ b/example.com.cfg.lua
+@@ -0,0 +1,29 @@
++-- Section for example.com
++
++VirtualHost "example.com"
++	enabled = false -- Remove this line to enable this host
++
++	-- Assign this host a certificate for TLS, otherwise it would use the one
++	-- set in the global section (if any).
++	-- Note that old-style SSL on port 5223 only supports one certificate, and will always
++	-- use the global one.
++	ssl = {
++		key = "/etc/prosody/certs/example.com.key";
++		certificate = "/etc/prosody/certs/example.com.crt";
++		}
++
++------ Components ------
++-- You can specify components to add hosts that provide special services,
++-- like multi-user conferences, and transports.
++-- For more information on components, see http://prosody.im/doc/components
++
++-- Set up a MUC (multi-user chat) room server on conference.example.com:
++Component "conference.example.com" "muc"
++
++-- Set up a SOCKS5 bytestream proxy for server-proxied file transfers:
++--Component "proxy.example.com" "proxy65"
++
++---Set up an external component (default component port is 5347)
++--Component "gateway.example.com"
++--	component_secret = "password"
++
+diff --git a/localhost.cfg.lua b/localhost.cfg.lua
+new file mode 100644
+index 0000000..38a6655
+--- /dev/null
++++ b/localhost.cfg.lua
+@@ -0,0 +1,5 @@
++-- Section for localhost
++
++-- This allows clients to connect to localhost. No harm in it.
++VirtualHost "localhost"
++

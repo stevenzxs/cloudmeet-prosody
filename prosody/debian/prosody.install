@@ -1,0 +1,7 @@
+debian/README etc/prosody/
+etc/prosody/migrator.cfg.lua
+etc/prosody/prosody*
+example.com.cfg.lua etc/prosody/conf.avail/
+localhost.cfg.lua etc/prosody/conf.avail/
+usr/bin/*
+usr/lib/prosody
