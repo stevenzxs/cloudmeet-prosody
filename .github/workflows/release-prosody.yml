@@ -1,0 +1,85 @@
+name: Release Prosody Docker image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prosody-release
+  cancel-in-progress: false
+
+jobs:
+  allocate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.allocate-version.outputs.version }}
+      commit_sha: ${{ steps.commit-ledger.outputs.commit_sha }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Allocate release version
+        id: allocate-version
+        shell: bash
+        run: |
+          node deploy/version-ledger.cjs \
+            --ledger=deploy/version-ledger.json \
+            --run-id="${GITHUB_RUN_ID}" \
+            --output="$RUNNER_TEMP/version-result.json"
+          VERSION=$(node -p "require('$RUNNER_TEMP/version-result.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Commit allocated version
+        id: commit-ledger
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deploy/version-ledger.json
+          git commit -m "chore: allocate Prosody release ${{ steps.allocate-version.outputs.version }}"
+          if ! git push origin HEAD:main; then
+            echo "::error::main changed during version allocation; no image was published. Retry the release workflow."
+            exit 1
+          fi
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build-image:
+    needs: allocate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout allocated version
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.allocate.outputs.commit_sha }}
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Prosody image
+        uses: docker/build-push-action@v6
+        with:
+          context: docker/prosody
+          file: docker/prosody/Dockerfile
+          push: true
+          build-args: |
+            JITSI_REPO=ghcr.io/jitsi
+            BASE_TAG=stable-11248
+          tags: ghcr.io/stevenzxs/cloudmeet-prosody:${{ needs.allocate.outputs.version }}
