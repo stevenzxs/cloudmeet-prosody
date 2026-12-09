@@ -38,6 +38,7 @@ local function reset(config)
         get_option_number = function(_, name, default) return options[name] or default end,
         hook = function(_, name, callback) hooks[name] = callback end,
         log = function(_, level, message, ...) logs[#logs + 1] = { level, message, ... } end,
+        require = function(_, name) return require(name) end,
     }
 end
 
