@@ -79,7 +79,7 @@ jobs:
       - name: Build and push Prosody image
         uses: docker/build-push-action@v6
         with:
-          context: docker/prosody
+          context: .
           file: docker/prosody/Dockerfile
           platforms: linux/amd64,linux/arm64
           push: true

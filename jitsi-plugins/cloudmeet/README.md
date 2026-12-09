@@ -16,11 +16,22 @@ authenticated HTTPS internal API endpoints, exact XMPP session bindings,
 durable transfer fencing and private credential acknowledgement by the recipient.
 Administrator recovery remains off. Never substitute an ordinary moderator grant.
 
+`mod_transcript_delivery.lua` and `transcript_delivery_queue.lua` provide the
+meeting transcript delivery adapter. The adapter is enabled on the meeting MUC
+and fails closed unless `transcript_delivery_endpoint` is HTTPS and
+`transcript_delivery_service_token` is non-empty. Deployment supplies the
+internal API endpoint and the shared `TRANSCRIPT_INGEST_SERVICE_TOKEN`; never
+log the token or transcript text. The Prosody Dockerfile packages these
+repository-owned plugins into `/prosody-plugins/`.
+
 Run executable protocol boundary tests from the repository root:
 
 ```sh
 lua tests/host-transfer.lua jitsi-plugins/cloudmeet/mod_muc_host_transfer.lua
 luac -p jitsi-plugins/cloudmeet/mod_muc_host_transfer.lua
+lua tests/transcript-delivery.lua jitsi-plugins/cloudmeet/mod_transcript_delivery.lua
+luac -p jitsi-plugins/cloudmeet/mod_transcript_delivery.lua
+luac -p jitsi-plugins/cloudmeet/transcript_delivery_queue.lua
 ```
 
 These exercise real plugin handlers with controlled MUC/HTTP boundaries, not a

@@ -315,6 +315,8 @@ Component "{{ $XMPP_MUC_DOMAIN }}" "muc"
     host_transfer_enabled = {{ .Env.HOST_TRANSFER_ENABLED | default "false" | toBool }}
     host_reclaim_enabled = {{ .Env.HOST_RECLAIM_ENABLED | default "false" | toBool }}
     host_transfer_admin_recovery_enabled = {{ .Env.HOST_TRANSFER_ADMIN_RECOVERY_ENABLED | default "false" | toBool }}
+    transcript_delivery_endpoint = "{{ .Env.TRANSCRIPT_DELIVERY_ENDPOINT }}"
+    transcript_delivery_service_token = "{{ .Env.TRANSCRIPT_INGEST_SERVICE_TOKEN }}"
     {{ if .Env.HOST_TRANSFER_ENABLED | default "false" | toBool }}
     host_role_check_secret = "{{ .Env.HOST_ROLE_CHECK_SECRET }}"
     host_role_check_url = "{{ .Env.HOST_ROLE_CHECK_URL }}"
@@ -331,6 +333,7 @@ Component "{{ $XMPP_MUC_DOMAIN }}" "muc"
     modules_enabled = {
         "muc_hide_all";
         "muc_meeting_id";
+        "transcript_delivery";
         "muc_jwt_owner";
         {{ if .Env.XMPP_MUC_MODULES -}}
         "{{ join "\";\n        \"" (splitList "," .Env.XMPP_MUC_MODULES | compact) }}";
