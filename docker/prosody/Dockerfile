@@ -35,7 +35,7 @@ ARG VERSION_MATRIX_USER_VERIFICATION_SERVICE_PLUGIN="1.8.0"
 ARG PROSODY_PACKAGE="prosody"
 ARG PROSODY_PACKAGE_VERSION="13.*"
 
-COPY rootfs/ /
+COPY docker/prosody/rootfs/ /
 
 RUN set -x && \
     wget -qO - https://prosody.im/files/prosody-debian-packages.key | \
