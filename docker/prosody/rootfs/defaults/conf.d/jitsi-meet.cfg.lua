@@ -80,7 +80,7 @@ muc_mapper_domain_prefix = "{{ $XMPP_MUC_DOMAIN_PREFIX }}";
 
 recorder_prefixes = { "{{ $JIBRI_RECORDER_USER }}@{{ $XMPP_HIDDEN_DOMAIN }}" };
 
-transcriber_prefixes = { "{{ $JIGASI_TRANSCRIBER_USER }}@{{ $XMPP_HIDDEN_DOMAIN }}" };
+transcriber_prefixes = { "{{ $JIGASI_XMPP_USER }}@{{ $XMPP_AUTH_DOMAIN }}", "{{ $JIGASI_TRANSCRIBER_USER }}@{{ $XMPP_HIDDEN_DOMAIN }}" };
 
 http_default_host = "{{ $XMPP_DOMAIN }}"
 
