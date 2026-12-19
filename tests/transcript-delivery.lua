@@ -56,7 +56,7 @@ test('enabled adapter maps transcript event and sends to configured HTTPS API wi
     hooks['jitsi-transcript-received']({
         room = { jid = '123456789@muc.meet.jitsi' },
         transcription = { session_id = 'instance-1', message_id = 'segment-1',
-            timestamp = '2026-12-09T00:00:00Z', participant = { id = 'speaker-1' },
+            timestamp = '2026-12-09T00:00:00Z', participant = { id = 'speaker-1', name = 'Administrator' },
             transcript = { { text = 'hello transcript' } } },
     })
     assert(type(timer_callback) == 'function')
@@ -74,6 +74,7 @@ test('enabled adapter maps transcript event and sends to configured HTTPS API wi
     assert(payload.timestamp == '2026-12-09T00:00:00Z')
     assert(payload.text == 'hello transcript')
     assert(payload.speakerId == 'speaker-1')
+    assert(payload.speakerName == 'Administrator')
 end)
 
 test('missing configuration fails closed without registering hooks or exposing secrets', function()
